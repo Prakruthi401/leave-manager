@@ -2,7 +2,7 @@
 
 A small full stack app for managing employee leave. Employees apply for leave and track their balance. Managers approve or reject requests. The backend is an ASP.NET Core 8 Web API with SQL Server (Entity Framework Core) and JWT login. The frontend is plain HTML, CSS and JavaScript served by the same project, so there is nothing else to install.
 
-![Demo](docs/demo.gif)
+![Demo](docs/demo.svg)
 
 This app needs a .NET and SQL Server host, so there is no live link. Run it locally with the steps below.
 
