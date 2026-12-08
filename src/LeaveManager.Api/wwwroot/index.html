@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Leave Manager</h1>
+    <div id="userbox" class="userbox hidden">
+      <span id="whoami"></span>
+      <button id="logout" class="link-btn">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-view" class="card narrow">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label>Email <input type="email" id="email" required autocomplete="username"></label>
+        <label>Password <input type="password" id="password" required autocomplete="current-password"></label>
+        <button type="submit">Sign in</button>
+        <p id="login-error" class="error"></p>
+      </form>
+      <div class="demo-hint">
+        <strong>Demo accounts</strong>
+        <div><button class="link-btn" data-demo="manager@demo.test|Manager@123">Manager</button> manager@demo.test</div>
+        <div><button class="link-btn" data-demo="ravi@demo.test|Employee@123">Employee</button> ravi@demo.test</div>
+      </div>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="stats" id="stats"></div>
+
+      <div class="card" id="apply-card">
+        <h2>Apply for leave</h2>
+        <form id="leave-form" class="grid">
+          <label>Type
+            <select id="type">
+              <option value="Annual">Annual</option>
+              <option value="Sick">Sick</option>
+              <option value="Casual">Casual</option>
+            </select>
+          </label>
+          <label>From <input type="date" id="start" required></label>
+          <label>To <input type="date" id="end" required></label>
+          <label class="wide">Reason <input type="text" id="reason" maxlength="300" required></label>
+          <div class="wide row">
+            <span id="days-preview" class="muted"></span>
+            <button type="submit">Submit request</button>
+          </div>
+          <p id="leave-error" class="error wide"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>My requests</h2>
+        <div class="table-wrap"><table id="mine-table"></table></div>
+      </div>
+
+      <div class="card hidden" id="manager-card">
+        <div class="row">
+          <h2>Team requests</h2>
+          <select id="status-filter">
+            <option value="">All</option>
+            <option value="Pending" selected>Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap"><table id="team-table"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
